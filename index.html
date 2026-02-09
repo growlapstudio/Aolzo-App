@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASM - Premium Service Market</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@400;600;800&display=swap');
+        
+        :root {
+            --brand-primary: #10b981;
+            --brand-dark: #064e3b;
+            --bg-soft: #fbfcfd;
+        }
+
+        body {
+            font-family: 'Hind Siliguri', 'Inter', sans-serif;
+            background-color: var(--bg-soft);
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+
+        .premium-shadow {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.04), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .category-item {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .category-item:hover {
+            transform: translateY(-4px);
+        }
+
+        .image-container img {
+            transition: transform 0.5s ease;
+        }
+
+        .category-item:hover .image-container img {
+            transform: scale(1.1);
+        }
+
+        /* Slider Styles */
+        .slider-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 2rem;
+        }
+        .slider-wrapper {
+            display: flex;
+            transition: transform 0.5s ease-out;
+            width: 100%;
+        }
+        .slide {
+            min-width: 100%;
+            aspect-ratio: 16/8;
+        }
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Hide scrollbar */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="pb-24">
+
+    <!-- Header -->
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-gray-100">
+        <div class="max-w-xl mx-auto px-5 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 bg-emerald-600 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-200">
+                        <i class="fas fa-shapes text-white text-lg"></i>
+                    </div>
+                    <h1 class="text-2xl font-extrabold tracking-tighter text-emerald-800">ASM<span class="text-emerald-500">.</span></h1>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="window.location.href='https://example.com/notifications'" class="relative p-2 text-gray-500 hover:text-emerald-600 transition-colors">
+                        <i class="far fa-bell text-xl"></i>
+                        <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+                    </button>
+                    <div class="w-10 h-10 rounded-xl overflow-hidden ring-2 ring-emerald-50 shadow-sm">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="User" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-xl mx-auto px-5 mt-6 space-y-8">
+
+        <!-- Image Slider Section -->
+        <section class="relative">
+            <div class="slider-container premium-shadow">
+                <div class="slider-wrapper" id="sliderWrapper">
+                    <div class="slide">
+                        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&q=80&w=1000" alt="Slider 1">
+                    </div>
+                    <div class="slide">
+                        <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&q=80&w=1000" alt="Slider 2">
+                    </div>
+                    <div class="slide">
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=1000" alt="Slider 3">
+                    </div>
+                </div>
+            </div>
+            <!-- Indicators -->
+            <div class="flex justify-center gap-1.5 mt-4" id="sliderDots">
+                <div class="dot w-6 h-1.5 rounded-full bg-emerald-600 transition-all"></div>
+                <div class="dot w-1.5 h-1.5 rounded-full bg-gray-200 transition-all"></div>
+                <div class="dot w-1.5 h-1.5 rounded-full bg-gray-200 transition-all"></div>
+            </div>
+        </section>
+
+        <!-- Categories Grid -->
+        <section>
+            <div class="flex justify-between items-end mb-5">
+                <div>
+                    <h3 class="text-lg font-bold text-gray-800">জনপ্রিয় ক্যাটাগরি</h3>
+                    <p class="text-xs text-gray-500">সেরা সেবাগুলো এখান থেকে বেছে নিন</p>
+                </div>
+                <button class="text-emerald-600 text-xs font-bold hover:underline">সব দেখুন</button>
+            </div>
+            
+            <div class="grid grid-cols-4 gap-y-6 gap-x-4">
+                <!-- Food -->
+                <button onclick="window.location.href='https://example.com/food'" class="category-item group flex flex-col items-center gap-2.5">
+                    <div class="image-container w-full aspect-square bg-orange-50 rounded-2xl p-3 flex items-center justify-center border border-orange-100 group-hover:bg-orange-100 transition-colors overflow-hidden">
+                        <img src="https://cdn-icons-png.flaticon.com/128/706/706164.png" alt="Food" class="w-10 h-10 object-contain">
+                    </div>
+                    <span class="text-[12px] font-bold text-gray-700">ফুড</span>
+                </button>
+                <!-- Grocery -->
+                <button onclick="window.location.href='https://example.com/grocery'" class="category-item group flex flex-col items-center gap-2.5">
+                    <div class="image-container w-full aspect-square bg-emerald-50 rounded-2xl p-3 flex items-center justify-center border border-emerald-100 group-hover:bg-emerald-100 transition-colors overflow-hidden">
+                        <img src="https://cdn-icons-png.flaticon.com/128/3081/3081840.png" alt="Grocery" class="w-10 h-10 object-contain">
+                    </div>
+                    <span class="text-[12px] font-bold text-gray-700">গ্রোসারি</span>
+                </button>
+                <!-- Medicine -->
+                <button onclick="window.location.href='https://example.com/medicine'" class="category-item group flex flex-col items-center gap-2.5">
+                    <div class="image-container w-full aspect-square bg-blue-50 rounded-2xl p-3 flex items-center justify-center border border-blue-100 group-hover:bg-blue-100 transition-colors overflow-hidden">
+                        <img src="https://cdn-icons-png.flaticon.com/128/822/822118.png" alt="Medicine" class="w-10 h-10 object-contain">
+                    </div>
+                    <span class="text-[12px] font-bold text-gray-700">মেডিসিন</span>
+                </button>
+                <!-- Doctor -->
+                <button onclick="window.location.href='https://example.com/doctor'" class="category-item group flex flex-col items-center gap-2.5">
+                    <div class="image-container w-full aspect-square bg-purple-50 rounded-2xl p-3 flex items-center justify-center border border-purple-100 group-hover:bg-purple-100 transition-colors overflow-hidden">
+                        <img src="https://cdn-icons-png.flaticon.com/128/2785/2785482.png" alt="Doctor" class="w-10 h-10 object-contain">
+                    </div>
+                    <span class="text-[12px] font-bold text-gray-700">ডাক্তার</span>
+                </button>
+                <!-- Education -->
+                <button onclick="window.location.href='https://example.com/education'" class="category-item group flex flex-col items-center gap-2.5">
+                    <div class="image-container w-full aspect-square bg-indigo-50 rounded-2xl p-3 flex items-center justify-center border border-indigo-100 group-hover:bg-indigo-100 transition-colors overflow-hidden">
+                        <img src="https://cdn-icons-png.flaticon.com/128/3976/3976631.png" alt="Edu" class="w-10 h-10 object-contain">
+                    </div>
+                    <span class="text-[12px] font-bold text-gray-700">শিক্ষা</span>
+                </button>
+                <!-- Jobs -->
+                <button onclick="window.location.href='https://example.com/jobs'" class="category-item group flex flex-col items-center gap-2.5">
+                    <div class="image-container w-full aspect-square bg-yellow-50 rounded-2xl p-3 flex items-center justify-center border border-yellow-100 group-hover:bg-yellow-100 transition-colors overflow-hidden">
+                        <img src="https://cdn-icons-png.flaticon.com/128/3135/3135768.png" alt="Jobs" class="w-10 h-10 object-contain">
+                    </div>
+                    <span class="text-[12px] font-bold text-gray-700">চাকুরি</span>
+                </button>
+                <!-- Gaming -->
+                <button onclick="window.location.href='https://example.com/gaming'" class="category-item group flex flex-col items-center gap-2.5">
+                    <div class="image-container w-full aspect-square bg-pink-50 rounded-2xl p-3 flex items-center justify-center border border-pink-100 group-hover:bg-pink-100 transition-colors overflow-hidden">
+                        <img src="https://cdn-icons-png.flaticon.com/128/3012/3012379.png" alt="Game" class="w-10 h-10 object-contain">
+                    </div>
+                    <span class="text-[12px] font-bold text-gray-700">গেমিং</span>
+                </button>
+                <!-- More -->
+                <button onclick="window.location.href='https://example.com/more'" class="category-item group flex flex-col items-center gap-2.5">
+                    <div class="image-container w-full aspect-square bg-gray-50 rounded-2xl p-3 flex items-center justify-center border border-gray-100 group-hover:bg-gray-100 transition-colors overflow-hidden">
+                        <div class="flex gap-1.5">
+                            <div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+                            <div class="w-2 h-2 rounded-full bg-emerald-400"></div>
+                            <div class="w-2 h-2 rounded-full bg-emerald-300"></div>
+                        </div>
+                    </div>
+                    <span class="text-[12px] font-bold text-gray-700">আরও</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Secondary Promotions -->
+        <section class="bg-emerald-900 rounded-[2rem] p-6 flex items-center gap-4 overflow-hidden relative">
+            <div class="flex-1 z-10">
+                <h4 class="text-white font-bold text-lg leading-tight">জরুরি সেবা প্রয়োজন?</h4>
+                <p class="text-emerald-200 text-xs mt-1 mb-3">আমরা ২৪/৭ আপনার পাশে আছি</p>
+                <button class="bg-white text-emerald-900 px-4 py-2 rounded-xl text-xs font-bold shadow-xl">
+                    কল করুন
+                </button>
+            </div>
+            <div class="w-24 h-24 bg-white/10 rounded-full flex items-center justify-center absolute -right-4 -bottom-4">
+                <i class="fas fa-headset text-white/20 text-5xl"></i>
+            </div>
+        </section>
+
+        <!-- Specialized Services -->
+        <section>
+            <h3 class="text-lg font-bold text-gray-800 mb-4">বিশেষায়িত সেবা</h3>
+            <div class="grid grid-cols-2 gap-4">
+                <div onclick="window.location.href='https://example.com/blood-donation'" class="bg-white p-4 rounded-3xl border border-gray-100 premium-shadow flex items-center gap-3 cursor-pointer hover:bg-gray-50 transition-colors">
+                    <div class="w-12 h-12 bg-red-100 rounded-2xl flex items-center justify-center text-red-600">
+                        <i class="fas fa-heartbeat text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-gray-800">রক্ত দান</p>
+                        <p class="text-[10px] text-gray-500">জরুরি যোগাযোগ</p>
+                    </div>
+                </div>
+                <div onclick="window.location.href='https://example.com/ambulance'" class="bg-white p-4 rounded-3xl border border-gray-100 premium-shadow flex items-center gap-3 cursor-pointer hover:bg-gray-50 transition-colors">
+                    <div class="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center text-blue-600">
+                        <i class="fas fa-ambulance text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-gray-800">অ্যাম্বুলেন্স</p>
+                        <p class="text-[10px] text-gray-500">দ্রুত পৌঁছাবে</p>
+                    </div>
+                </div>
+                <div onclick="window.location.href='https://example.com/services'" class="bg-white p-4 rounded-3xl border border-gray-100 premium-shadow flex items-center gap-3 cursor-pointer hover:bg-gray-50 transition-colors">
+                    <div class="w-12 h-12 bg-orange-100 rounded-2xl flex items-center justify-center text-orange-600">
+                        <i class="fas fa-cog text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-gray-800">সার্ভিসেস</p>
+                        <p class="text-[10px] text-gray-500">হোম রিপেয়ার</p>
+                    </div>
+                </div>
+                <div onclick="window.location.href='https://example.com/vehicles'" class="bg-white p-4 rounded-3xl border border-gray-100 premium-shadow flex items-center gap-3 cursor-pointer hover:bg-gray-50 transition-colors">
+                    <div class="w-12 h-12 bg-emerald-100 rounded-2xl flex items-center justify-center text-emerald-600">
+                        <i class="fas fa-car text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-gray-800">যানবাহন</p>
+                        <p class="text-[10px] text-gray-500">রাইড শেয়ার</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Professional Bottom Navigation -->
+    <nav class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-md glass rounded-3xl px-6 py-4 flex justify-between items-center premium-shadow z-[100] border border-white/40">
+        <button onclick="window.location.href='https://example.com/home'" class="flex flex-col items-center gap-1 group">
+            <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 mb-0.5 opacity-100"></div>
+            <i class="fas fa-house-chimney text-emerald-600 text-lg"></i>
+            <span class="text-[10px] font-bold text-emerald-600">হোম</span>
+        </button>
+        <button onclick="window.location.href='https://example.com/explore'" class="flex flex-col items-center gap-1 group opacity-40 hover:opacity-100 transition-opacity">
+            <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 mb-0.5 opacity-0"></div>
+            <i class="fas fa-compass text-gray-800 text-lg"></i>
+            <span class="text-[10px] font-bold text-gray-800">এক্সপ্লোর</span>
+        </button>
+        <button onclick="window.location.href='https://example.com/messages'" class="flex flex-col items-center gap-1 group opacity-40 hover:opacity-100 transition-opacity">
+            <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 mb-0.5 opacity-0"></div>
+            <i class="fas fa-comment-dots text-gray-800 text-lg"></i>
+            <span class="text-[10px] font-bold text-gray-800">মেসেজেস</span>
+        </button>
+        <button onclick="window.location.href='https://example.com/profile'" class="flex flex-col items-center gap-1 group opacity-40 hover:opacity-100 transition-opacity">
+            <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 mb-0.5 opacity-0"></div>
+            <i class="fas fa-user-circle text-gray-800 text-lg"></i>
+            <span class="text-[10px] font-bold text-gray-800">প্রোফাইল</span>
+        </button>
+    </nav>
+
+    <script>
+        const wrapper = document.getElementById('sliderWrapper');
+        const dots = document.querySelectorAll('.dot');
+        let currentSlide = 0;
+        const totalSlides = 3;
+
+        function updateSlider() {
+            wrapper.style.transform = `translateX(-${currentSlide * 100}%)`;
+            dots.forEach((dot, index) => {
+                if(index === currentSlide) {
+                    dot.classList.add('w-6', 'bg-emerald-600');
+                    dot.classList.remove('w-1.5', 'bg-gray-200');
+                } else {
+                    dot.classList.remove('w-6', 'bg-emerald-600');
+                    dot.classList.add('w-1.5', 'bg-gray-200');
+                }
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateSlider();
+        }
+
+        // Auto play every 3 seconds
+        setInterval(nextSlide, 3000);
+
+        // Basic Touch Support
+        let startX = 0;
+        wrapper.addEventListener('touchstart', e => startX = e.touches[0].clientX);
+        wrapper.addEventListener('touchend', e => {
+            const endX = e.changedTouches[0].clientX;
+            if (startX - endX > 50) {
+                currentSlide = (currentSlide + 1) % totalSlides;
+                updateSlider();
+            } else if (endX - startX > 50) {
+                currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+                updateSlider();
+            }
+        });
+    </script>
+</body>
+</html>
